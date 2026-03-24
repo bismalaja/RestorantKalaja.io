@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en-US" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <title>Restorant Kalaja &#8211; Kruja</title>
+  <meta name="description" content="Restorant Kalaja | Restaurant & Hotel in Kruja"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" type="image/x-icon" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display:400,700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Playfair Display', serif;
+      margin: 0;
+      background: #f8f5f0;
+      color: #2d2d2d;
+    }
+    header {
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+      min-height: 60vh;
+      color: #fff;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(44, 44, 44, 0.45);
+      z-index: 1;
+    }
+    .header-content {
+      position: relative;
+      z-index: 2;
+    }
+    .header-content h1 {
+      font-size: 3em;
+      margin: 0.2em 0 0.1em 0;
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .header-content p {
+      font-size: 1.3em;
+      margin-bottom: 1.5em;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.18);
+    }
+    .menu-btn {
+      background: #fff;
+      color: #a67c52;
+      border: none;
+      font-size: 1.1em;
+      padding: 0.7em 2em;
+      border-radius: 30px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: background 0.2s, color 0.2s;
+      margin-bottom: 1.5em;
+    }
+    .menu-btn:hover {
+      background: #a67c52;
+      color: #fff;
+    }
+    .book-now {
+      background: #fff;
+      color: #a67c52;
+      border: 2px solid #a67c52;
+      font-size: 1.1em;
+      padding: 0.7em 2em;
+      border-radius: 30px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: background 0.2s, color 0.2s;
+      margin-top: 1em;
+    }
+    .book-now:hover {
+      background: #a67c52;
+      color: #fff;
+    }
+    main {
+      max-width: 900px;
+      margin: 2em auto;
+      padding: 0 1em;
+    }
+    .about {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      padding: 2em;
+      margin-bottom: 2em;
+    }
+    .about h2 {
+      color: #a67c52;
+      margin-top: 0;
+      font-size: 2em;
+    }
+    .rooms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2em;
+      justify-content: center;
+      margin-bottom: 2em;
+    }
+    .room {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      padding: 1.5em;
+      width: 260px;
+      text-align: center;
+    }
+    .room img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 1em;
+    }
+    .room h3 {
+      margin: 0.5em 0 0.2em 0;
+      color: #a67c52;
+    }
+    .room p {
+      font-size: 1em;
+      color: #555;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.45);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2em 2.5em;
+      max-width: 500px;
+      width: 90vw;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+      position: relative;
+      animation: fadeIn 0.3s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .close {
+      position: absolute;
+      top: 1em;
+      right: 1em;
+      font-size: 1.5em;
+      color: #a67c52;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .close:hover {
+      color: #2d2d2d;
+    }
+    .menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .menu-list li {
+      margin-bottom: 1em;
+      font-size: 1.1em;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 0.5em;
+    }
+    .menu-list span {
+      color: #a67c52;
+      font-weight: 700;
+    }
+    @media (max-width: 700px) {
+      .rooms { flex-direction: column; align-items: center; }
+      .room { width: 95vw; }
+      .modal-content { padding: 1em; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>Restorant Kalaja</h1>
+      <p>Kruja's finest restaurant & boutique hotel inside the castle walls</p>
+      <button class="menu-btn" onclick="openMenuModal()"><i class="fa fa-utensils"></i> View Menu</button>
+      <br>
+      <button class="book-now" onclick="document.getElementById('booking').scrollIntoView({behavior: 'smooth'})"><i class="fa fa-bed"></i> Book Now</button>
+    </div>
+  </header>
+  <main>
+    <section class="about">
+      <h2>Welcome to Restorant Kalaja</h2>
+      <p>Located in the heart of Kruja, within the historic castle, Restorant Kalaja offers a unique blend of traditional Albanian cuisine and cozy accommodation. Enjoy authentic flavors, breathtaking views, and the comfort of our 6 boutique rooms.</p>
+    </section>
+    <section class="rooms">
+      <div class="room">
+        <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=400&q=80" alt="Room 1">
+        <h3>Room 1</h3>
+        <p>Double bed, castle view, ensuite bathroom</p>
+      </div>
+      <div class="room">
+        <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80" alt="Room 2">
+        <h3>Room 2</h3>
+        <p>Double bed, balcony, ensuite bathroom</p>
+      </div>
+      <div class="room">
+        <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=400&q=80" alt="Room 3">
+        <h3>Room 3</h3>
+        <p>Two single beds, garden view</p>
+      </div>
+      <div class="room">
+        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=400&q=80" alt="Room 4">
+        <h3>Room 4</h3>
+        <p>Double bed, castle view, ensuite bathroom</p>
+      </div>
+      <div class="room">
+        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Room 5">
+        <h3>Room 5</h3>
+        <p>Double bed, balcony, ensuite bathroom</p>
+      </div>
+      <div class="room">
+        <img src="https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=400&q=80" alt="Room 6">
+        <h3>Room 6</h3>
+        <p>Two single beds, garden view</p>
+      </div>
+    </section>
+    <section id="booking" class="about">
+      <h2>Book Your Stay</h2>
+      <form style="display: flex; flex-wrap: wrap; gap: 1em; align-items: flex-end;">
+        <div style="flex:1; min-width: 180px;">
+          <label for="name">Name</label><br>
+          <input type="text" id="name" name="name" required style="width:100%;padding:0.5em;border-radius:6px;border:1px solid #ccc;">
+        </div>
+        <div style="flex:1; min-width: 180px;">
+          <label for="email">Email</label><br>
+          <input type="email" id="email" name="email" required style="width:100%;padding:0.5em;border-radius:6px;border:1px solid #ccc;">
+        </div>
+        <div style="flex:1; min-width: 120px;">
+          <label for="checkin">Check-in</label><br>
+          <input type="date" id="checkin" name="checkin" required style="width:100%;padding:0.5em;border-radius:6px;border:1px solid #ccc;">
+        </div>
+        <div style="flex:1; min-width: 120px;">
+          <label for="checkout">Check-out</label><br>
+          <input type="date" id="checkout" name="checkout" required style="width:100%;padding:0.5em;border-radius:6px;border:1px solid #ccc;">
+        </div>
+        <div style="flex:1; min-width: 100px;">
+          <label for="room">Room</label><br>
+          <select id="room" name="room" required style="width:100%;padding:0.5em;border-radius:6px;border:1px solid #ccc;">
+            <option value="">Select</option>
+            <option>Room 1</option>
+            <option>Room 2</option>
+            <option>Room 3</option>
+            <option>Room 4</option>
+            <option>Room 5</option>
+            <option>Room 6</option>
+          </select>
+        </div>
+        <div style="flex:1; min-width: 120px;">
+          <button type="submit" class="book-now" style="width:100%;margin-top:0;">Book Now</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <div id="menuModal" class="modal" onclick="closeMenuModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <span class="close" onclick="closeMenuModal(event)">&times;</span>
+      <h2 style="color:#a67c52;">Our Menu</h2>
+      <ul class="menu-list">
+        <li>Traditional Albanian Fërgesë <span>700 ALL</span></li>
+        <li>Grilled Lamb Chops <span>1200 ALL</span></li>
+        <li>Homemade Byrek <span>400 ALL</span></li>
+        <li>Fresh Trout (Koran) <span>1100 ALL</span></li>
+        <li>Village Salad <span>350 ALL</span></li>
+        <li>Castle Dessert <span>300 ALL</span></li>
+        <li>Local Wine Glass <span>250 ALL</span></li>
+        <li>Espresso <span>100 ALL</span></li>
+      </ul>
+    </div>
+  </div>
+  <script>
+    function openMenuModal() {
+      document.getElementById('menuModal').style.display = 'flex';
+    }
+    function closeMenuModal(e) {
+      if (e) e.preventDefault();
+      document.getElementById('menuModal').style.display = 'none';
+    }
+    // Optional: Close modal with Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeMenuModal();
+    });
+  </script>
+</body>
+</html>
